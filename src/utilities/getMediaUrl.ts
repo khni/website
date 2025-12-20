@@ -1,3 +1,4 @@
+import { Media } from '@/payload-types'
 import { getClientSideURL } from '@/utilities/getURL'
 
 /**
@@ -21,4 +22,15 @@ export const getMediaUrl = (url: string | null | undefined, cacheTag?: string | 
   // Otherwise prepend client-side URL
   const baseUrl = getClientSideURL()
   return cacheTag ? `${baseUrl}${url}?${cacheTag}` : `${baseUrl}${url}`
+}
+
+const getPayloadMedia = (m: number | Media | null | undefined): m is Media => {
+  return m !== null && m !== undefined && typeof m === 'object' && 'url' in m
+}
+
+export const getPayloadMediaUrl = (media: number | Media | null | undefined) => {
+  if (getPayloadMedia(media)) {
+    return media.url
+  }
+  return undefined
 }

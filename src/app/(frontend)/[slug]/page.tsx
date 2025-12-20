@@ -12,6 +12,8 @@ import { RenderHero } from '@/heros/RenderHero'
 import { generateMeta } from '@/utilities/generateMeta'
 import PageClient from './page.client'
 import { LivePreviewListener } from '@/components/LivePreviewListener'
+import Hero from '@/heros-v2/Component'
+import { getPayloadMediaUrl } from '@/utilities/getMediaUrl'
 
 export async function generateStaticParams() {
   const payload = await getPayload({ config: configPromise })
@@ -74,7 +76,14 @@ export default async function Page({ params: paramsPromise }: Args) {
 
       {draft && <LivePreviewListener />}
 
-      <RenderHero {...hero} />
+      <Hero
+        headline={hero.headline}
+        subheadline={hero.subheadline}
+        heroImageUrl={getPayloadMediaUrl(hero.image)}
+        heroImageType={hero.heroImageType}
+        backgroundType={hero.Background}
+        backgroundImageUrl={hero.backgroundImageUrl}
+      />
       <RenderBlocks blocks={layout} />
     </article>
   )
