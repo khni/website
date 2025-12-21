@@ -14,6 +14,7 @@ import PageClient from './page.client'
 import { LivePreviewListener } from '@/components/LivePreviewListener'
 import Hero from '@/heros-v2/Component'
 import { getPayloadMediaUrl } from '@/utilities/getMediaUrl'
+import { getHeroConfig } from '@/utilities/getHeroConfig'
 
 export async function generateStaticParams() {
   const payload = await getPayload({ config: configPromise })
@@ -67,6 +68,7 @@ export default async function Page({ params: paramsPromise }: Args) {
   }
 
   const { hero, layout } = page
+  const heroConfig = getHeroConfig(hero.config)
 
   return (
     <article className="pt-16 pb-24">
@@ -76,14 +78,7 @@ export default async function Page({ params: paramsPromise }: Args) {
 
       {draft && <LivePreviewListener />}
 
-      <Hero
-        headline={hero.headline}
-        subheadline={hero.subheadline}
-        heroImageUrl={getPayloadMediaUrl(hero.image)}
-        heroImageType={hero.config}
-        backgroundType={hero.Background}
-        backgroundImageUrl={hero.backgroundImageUrl}
-      />
+      <Hero hero={hero} heroConfig={hero.config} />
       <RenderBlocks blocks={layout} />
     </article>
   )

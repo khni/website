@@ -1,10 +1,16 @@
 'use client'
 
+import { CtasRenderer } from '@/components/ctas'
 import { BackgroundBeamsWithCollision } from '@/components/ui/background-beams-with-collision'
 import { buttonVariants } from '@/components/ui/button'
 import { CometCard } from '@/components/ui/comet-card'
+import { CtaSwitcher } from '@/features/ctaSwitcher'
+import { BookTourDialog } from '@/features/forms/book-tour/dialog'
 
 import { ColourHeroTextProps, ColourHeroText } from '@/heros-v2/ColorfullText'
+import type { Hero, Page } from '@/payload-types'
+import { getHeroConfig } from '@/utilities/getHeroConfig'
+import { getPayloadMediaUrl } from '@/utilities/getMediaUrl'
 
 // import { BookTourDialog } from '@/sections/Home/BookTour'
 
@@ -12,30 +18,22 @@ import { cn } from '@/utilities/ui'
 import { motion } from 'motion/react'
 import Link from 'next/link'
 
-type HeroImageType = 'none' | 'CometCard' | 'pixelatedCanvas'
-type BackgroundType = 'none' | 'beamsWithCollision' | 'image'
-
-type HomeProps = ColourHeroTextProps & {
-  heroImageType?: HeroImageType
-  heroImageUrl?: string | null
-  backgroundType?: BackgroundType
-  backgroundImageUrl?: string | null
+type HeroProps = {
+  hero: Page['hero']
+  heroConfig: Page['hero']['config']
 }
 
-export default function Hero({
-  headline,
-  subheadline,
-  heroImageType = 'none',
-  heroImageUrl,
-  backgroundType = 'none',
-  backgroundImageUrl,
-}: HomeProps) {
-  if (!headline) {
+export default function Hero({ hero, heroConfig }: HeroProps) {
+  const { heroImage, headline, subheadline, config, backgroundImage } = hero
+  const _heroConfig = getHeroConfig(config)
+  const heroImageUrl = getPayloadMediaUrl(heroImage)
+  const backgroundImageUrl = getPayloadMediaUrl(backgroundImage)
+  if (!hero.headline) {
     return null
   }
   /* ---------------- Background Wrapper ---------------- */
   const BackgroundWrapper = ({ children }: { children: React.ReactNode }) => {
-    if (backgroundType === 'beamsWithCollision') {
+    if (_heroConfig?.backgroundType === 'beamsWithCollision') {
       return (
         <BackgroundBeamsWithCollision className="min-h-screen relative overflow-hidden transition-colors duration-500">
           {children}
@@ -43,7 +41,7 @@ export default function Hero({
       )
     }
 
-    if (backgroundType === 'image' && backgroundImageUrl) {
+    if (backgroundImageUrl) {
       return (
         <div
           className="min-h-screen bg-cover bg-center bg-no-repeat"
@@ -59,9 +57,9 @@ export default function Hero({
 
   /* ---------------- Hero Image Renderer ---------------- */
   const renderHeroImage = () => {
-    if (!heroImageUrl || heroImageType === 'none') return null
+    if (!heroImageUrl || _heroConfig?.heroImageType === 'none') return null
 
-    if (heroImageType === 'CometCard') {
+    if (_heroConfig?.heroImageType === 'CometCard') {
       return (
         <CometCard>
           <img
@@ -73,7 +71,7 @@ export default function Hero({
       )
     }
 
-    if (heroImageType === 'pixelatedCanvas') {
+    if (_heroConfig?.heroImageType === 'pixelatedCanvas') {
       return (
         <img
           src={heroImageUrl}
@@ -96,25 +94,24 @@ export default function Hero({
           whileInView={{ opacity: 1, x: 0 }}
           transition={{ delay: 0.2, duration: 0.3 }}
         >
-          <ColourHeroText headline={headline} subheadline={subheadline} />
+          {_heroConfig?.headline?.customComponent === 'colourfulText' ? (
+            <ColourHeroText headline={headline} />
+          ) : (
+            <h1 className="text-xl">{headline}</h1>
+          )}
+          {subheadline && (
+            <p className="mt-3 text-muted-foreground font-semibold text-lg max-w-xl mx-auto text-center">
+              {subheadline}
+            </p>
+          )}
 
-          <div className="mt-4 flex justify-center md:justify-start items-center gap-4">
-            <Link
-              href="/home#about"
-              className={cn(
-                buttonVariants(),
-                'bg-sky-400 hover:bg-orange-300 hover:text-sky-500 text-white px-6 py-3 rounded-full text-lg shadow-lg transition-colors',
-              )}
-            >
-              Learn More
-            </Link>
-
-            {/* <BookTourDialog /> */}
+          <div className="mt-4 flex justify-center items-center w-full gap-4">
+            <CtasRenderer ctas={hero.ctas} CtaSwitcher={CtaSwitcher} />
           </div>
         </motion.div>
 
         {/* -------- Image Section -------- */}
-        {heroImageType !== 'none' && (
+        {_heroConfig?.heroImageType !== 'none' && (
           <motion.div
             className="flex-1 flex justify-center"
             initial={{ opacity: 0, x: 20 }}

@@ -160,10 +160,6 @@ export interface Page {
   id: number;
   title: string;
   hero: {
-    /**
-     * Developer-only hero behavior
-     */
-    config: number | Hero;
     headline: string;
     subheadline?: string | null;
     content?: {
@@ -181,17 +177,23 @@ export interface Page {
       };
       [k: string]: unknown;
     } | null;
-    image: number | Media;
-    cta?:
+    heroImage?: (number | null) | Media;
+    backgroundImage?: (number | null) | Media;
+    ctas?:
       | {
           label: string;
-          link: string;
-          type?: ('primary' | 'secondary') | null;
+          action: 'link' | 'dialog';
+          href?: string | null;
+          dialogId?: ('book-tour' | 'contact-form') | null;
           id?: string | null;
         }[]
       | null;
+    /**
+     * Developer-only hero behavior
+     */
+    config: number | Hero;
   };
-  layout: (CallToActionBlock | ContentBlock | MediaBlock | ArchiveBlock | FormBlock)[];
+  layout?: (CallToActionBlock | ContentBlock | MediaBlock | ArchiveBlock | FormBlock)[] | null;
   meta?: {
     title?: string | null;
     /**
@@ -209,19 +211,6 @@ export interface Page {
   updatedAt: string;
   createdAt: string;
   _status?: ('draft' | 'published') | null;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "heroes".
- */
-export interface Hero {
-  id: number;
-  name: string;
-  heroImageType: 'none' | 'CometCard' | 'pixelatedCanvas';
-  backgroundType: 'none' | 'beamsWithCollision' | 'image';
-  backgroundImageUrl?: string | null;
-  updatedAt: string;
-  createdAt: string;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -339,6 +328,29 @@ export interface FolderInterface {
     totalDocs?: number;
   };
   folderType?: 'media'[] | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "heroes".
+ */
+export interface Hero {
+  id: number;
+  name: string;
+  headline?: {
+    fontSize?: ('sm' | 'md' | 'lg' | 'xl' | 'hero') | null;
+    color?: ('foreground' | 'muted' | 'primary' | 'accent') | null;
+    align?: ('left' | 'center' | 'right') | null;
+    maxWidth?: ('sm' | 'md' | 'lg' | 'xl' | 'full') | null;
+    customComponent?: ('colourfulText' | 'none') | null;
+  };
+  subheadline?: {
+    fontSize?: ('sm' | 'md' | 'lg') | null;
+    color?: ('muted' | 'foreground' | 'primary') | null;
+  };
+  heroImageType?: ('none' | 'CometCard' | 'pixelatedCanvas') | null;
+  backgroundType?: ('none' | 'beamsWithCollision') | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -1069,19 +1081,21 @@ export interface PagesSelect<T extends boolean = true> {
   hero?:
     | T
     | {
-        config?: T;
         headline?: T;
         subheadline?: T;
         content?: T;
-        image?: T;
-        cta?:
+        heroImage?: T;
+        backgroundImage?: T;
+        ctas?:
           | T
           | {
               label?: T;
-              link?: T;
-              type?: T;
+              action?: T;
+              href?: T;
+              dialogId?: T;
               id?: T;
             };
+        config?: T;
       };
   layout?:
     | T
@@ -1365,9 +1379,23 @@ export interface UsersSelect<T extends boolean = true> {
  */
 export interface HeroesSelect<T extends boolean = true> {
   name?: T;
+  headline?:
+    | T
+    | {
+        fontSize?: T;
+        color?: T;
+        align?: T;
+        maxWidth?: T;
+        customComponent?: T;
+      };
+  subheadline?:
+    | T
+    | {
+        fontSize?: T;
+        color?: T;
+      };
   heroImageType?: T;
   backgroundType?: T;
-  backgroundImageUrl?: T;
   updatedAt?: T;
   createdAt?: T;
 }
