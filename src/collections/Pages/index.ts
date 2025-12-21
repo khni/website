@@ -65,6 +65,16 @@ export const Pages: CollectionConfig<'pages'> = {
       required: true,
     },
     {
+      name: 'showInNav',
+      type: 'checkbox',
+      defaultValue: true,
+      admin: {
+        position: 'sidebar',
+        hidden: !developer,
+        description: 'Allow this page to appear in the global navigation',
+      },
+    },
+    {
       type: 'tabs',
       tabs: [
         {
@@ -135,6 +145,6 @@ export const Pages: CollectionConfig<'pages'> = {
       },
       schedulePublish: true,
     },
-    maxPerDoc: 50,
+    maxPerDoc: 3,
   },
 }

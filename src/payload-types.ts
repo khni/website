@@ -114,10 +114,12 @@ export interface Config {
   globals: {
     header: Header;
     footer: Footer;
+    'global-nav': GlobalNav;
   };
   globalsSelect: {
     header: HeaderSelect<false> | HeaderSelect<true>;
     footer: FooterSelect<false> | FooterSelect<true>;
+    'global-nav': GlobalNavSelect<false> | GlobalNavSelect<true>;
   };
   locale: null;
   user: User & {
@@ -159,6 +161,10 @@ export interface UserAuthOperations {
 export interface Page {
   id: number;
   title: string;
+  /**
+   * Allow this page to appear in the global navigation
+   */
+  showInNav?: boolean | null;
   hero: {
     headline: string;
     subheadline?: string | null;
@@ -1078,6 +1084,7 @@ export interface PayloadMigration {
  */
 export interface PagesSelect<T extends boolean = true> {
   title?: T;
+  showInNav?: T;
   hero?:
     | T
     | {
@@ -1734,6 +1741,25 @@ export interface Footer {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "global-nav".
+ */
+export interface GlobalNav {
+  id: number;
+  items: {
+    label: string;
+    type: 'page' | 'section';
+    page?: (number | null) | Page;
+    /**
+     * Optional section anchor on the selected page
+     */
+    section?: string | null;
+    id?: string | null;
+  }[];
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "header_select".
  */
 export interface HeaderSelect<T extends boolean = true> {
@@ -1772,6 +1798,24 @@ export interface FooterSelect<T extends boolean = true> {
               url?: T;
               label?: T;
             };
+        id?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "global-nav_select".
+ */
+export interface GlobalNavSelect<T extends boolean = true> {
+  items?:
+    | T
+    | {
+        label?: T;
+        type?: T;
+        page?: T;
+        section?: T;
         id?: T;
       };
   updatedAt?: T;
