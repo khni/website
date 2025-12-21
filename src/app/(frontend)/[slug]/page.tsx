@@ -79,6 +79,7 @@ export default async function Page({ params: paramsPromise }: Args) {
       {draft && <LivePreviewListener />}
 
       <Hero hero={hero} heroConfig={hero.config} />
+
       <RenderBlocks blocks={layout} />
     </article>
   )

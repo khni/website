@@ -23,6 +23,7 @@ import {
 import { admin } from '@/access/admin'
 import { developer } from '@/access/developer'
 import { anyone } from '@/access/anyone'
+import { ColourfulCards } from '@/blocks/Cards/config'
 
 export const Pages: CollectionConfig<'pages'> = {
   slug: 'pages',
@@ -86,7 +87,7 @@ export const Pages: CollectionConfig<'pages'> = {
             {
               name: 'layout',
               type: 'blocks',
-              blocks: [CallToAction, Content, MediaBlock, Archive, FormBlock],
+              blocks: [CallToAction, Content, MediaBlock, Archive, FormBlock, ColourfulCards],
               // required: true,
               admin: {
                 initCollapsed: true,
