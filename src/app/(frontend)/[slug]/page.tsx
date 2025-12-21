@@ -80,7 +80,7 @@ export default async function Page({ params: paramsPromise }: Args) {
         headline={hero.headline}
         subheadline={hero.subheadline}
         heroImageUrl={getPayloadMediaUrl(hero.image)}
-        heroImageType={hero.heroImageType}
+        heroImageType={hero.config}
         backgroundType={hero.Background}
         backgroundImageUrl={hero.backgroundImageUrl}
       />

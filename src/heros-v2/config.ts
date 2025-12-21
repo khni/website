@@ -6,65 +6,28 @@ export const hero: Field = {
   type: 'group',
   fields: [
     {
-      name: 'heroImageType',
-      type: 'select',
-      defaultValue: 'none',
-      label: 'Hero Image Type',
-      options: [
-        {
-          label: 'None',
-          value: 'none',
-        },
-        {
-          label: 'Comet Card',
-          value: 'CometCard',
-        },
-        {
-          label: 'Pixelated Canvas',
-          value: 'pixelatedCanvas',
-        },
-      ],
+      name: 'config',
+      type: 'relationship',
+      relationTo: 'heroes',
       required: true,
-    },
-    {
-      name: 'Background',
-      type: 'select',
-      defaultValue: 'none',
-      label: 'Background Type',
-      options: [
-        {
-          label: 'None',
-          value: 'none',
-        },
-        {
-          label: 'Beams with Collision',
-          value: 'beamsWithCollision',
-        },
-        {
-          label: 'Image',
-          value: 'image',
-        },
-      ],
-      required: true,
-    },
-    {
-      name: 'backgroundImageUrl',
-      type: 'text',
-      label: 'Background Image URL',
+      label: 'Hero Configuration',
       admin: {
-        placeholder: 'https://example.com/image.jpg',
-        condition: (_, siblingData) => siblingData?.backgroundType === 'image',
+        description: 'Developer-only hero behavior',
       },
     },
+
+    // ✅ Content editors keep working here
     { name: 'headline', type: 'text', required: true },
     { name: 'subheadline', type: 'text' },
     { name: 'content', type: 'richText' },
+
     {
       name: 'image',
       type: 'upload',
       relationTo: 'media',
       required: true,
     },
+
     {
       name: 'cta',
       type: 'array',

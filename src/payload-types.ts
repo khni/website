@@ -72,6 +72,7 @@ export interface Config {
     media: Media;
     categories: Category;
     users: User;
+    heroes: Hero;
     redirects: Redirect;
     forms: Form;
     'form-submissions': FormSubmission;
@@ -94,6 +95,7 @@ export interface Config {
     media: MediaSelect<false> | MediaSelect<true>;
     categories: CategoriesSelect<false> | CategoriesSelect<true>;
     users: UsersSelect<false> | UsersSelect<true>;
+    heroes: HeroesSelect<false> | HeroesSelect<true>;
     redirects: RedirectsSelect<false> | RedirectsSelect<true>;
     forms: FormsSelect<false> | FormsSelect<true>;
     'form-submissions': FormSubmissionsSelect<false> | FormSubmissionsSelect<true>;
@@ -158,9 +160,10 @@ export interface Page {
   id: number;
   title: string;
   hero: {
-    heroImageType: 'none' | 'CometCard' | 'pixelatedCanvas';
-    Background: 'none' | 'beamsWithCollision' | 'image';
-    backgroundImageUrl?: string | null;
+    /**
+     * Developer-only hero behavior
+     */
+    config: number | Hero;
     headline: string;
     subheadline?: string | null;
     content?: {
@@ -206,6 +209,19 @@ export interface Page {
   updatedAt: string;
   createdAt: string;
   _status?: ('draft' | 'published') | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "heroes".
+ */
+export interface Hero {
+  id: number;
+  name: string;
+  heroImageType: 'none' | 'CometCard' | 'pixelatedCanvas';
+  backgroundType: 'none' | 'beamsWithCollision' | 'image';
+  backgroundImageUrl?: string | null;
+  updatedAt: string;
+  createdAt: string;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -979,6 +995,10 @@ export interface PayloadLockedDocument {
         value: number | User;
       } | null)
     | ({
+        relationTo: 'heroes';
+        value: number | Hero;
+      } | null)
+    | ({
         relationTo: 'redirects';
         value: number | Redirect;
       } | null)
@@ -1049,9 +1069,7 @@ export interface PagesSelect<T extends boolean = true> {
   hero?:
     | T
     | {
-        heroImageType?: T;
-        Background?: T;
-        backgroundImageUrl?: T;
+        config?: T;
         headline?: T;
         subheadline?: T;
         content?: T;
@@ -1340,6 +1358,18 @@ export interface UsersSelect<T extends boolean = true> {
         createdAt?: T;
         expiresAt?: T;
       };
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "heroes_select".
+ */
+export interface HeroesSelect<T extends boolean = true> {
+  name?: T;
+  heroImageType?: T;
+  backgroundType?: T;
+  backgroundImageUrl?: T;
+  updatedAt?: T;
+  createdAt?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
