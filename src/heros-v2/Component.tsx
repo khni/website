@@ -85,43 +85,45 @@ export default function Hero({ hero, heroConfig }: HeroProps) {
   }
 
   return (
-    <BackgroundWrapper>
-      <div className="max-w-7xl mx-auto px-6 py-6 flex flex-col md:flex-row gap-10">
-        {/* -------- Text Section -------- */}
-        <motion.div
-          className="flex-1 text-center md:text-left"
-          initial={{ opacity: 0, x: -20 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          transition={{ delay: 0.2, duration: 0.3 }}
-        >
-          {_heroConfig?.headline?.customComponent === 'colourfulText' ? (
-            <ColourHeroText headline={headline} />
-          ) : (
-            <h1 className="text-xl">{headline}</h1>
-          )}
-          {subheadline && (
-            <p className="mt-3 text-muted-foreground font-semibold text-lg max-w-xl mx-auto text-center">
-              {subheadline}
-            </p>
-          )}
-
-          <div className="mt-4 flex justify-center items-center w-full gap-4">
-            <CtasRenderer ctas={hero.ctas} CtaSwitcher={CtaSwitcher} />
-          </div>
-        </motion.div>
-
-        {/* -------- Image Section -------- */}
-        {_heroConfig?.heroImageType !== 'none' && (
+    <section id="hero">
+      <BackgroundWrapper>
+        <div className="max-w-7xl mx-auto px-6 py-6 flex flex-col md:flex-row gap-10">
+          {/* -------- Text Section -------- */}
           <motion.div
-            className="flex-1 flex justify-center"
-            initial={{ opacity: 0, x: 20 }}
+            className="flex-1 text-center md:text-left"
+            initial={{ opacity: 0, x: -20 }}
             whileInView={{ opacity: 1, x: 0 }}
             transition={{ delay: 0.2, duration: 0.3 }}
           >
-            {renderHeroImage()}
+            {_heroConfig?.headline?.customComponent === 'colourfulText' ? (
+              <ColourHeroText headline={headline} />
+            ) : (
+              <h1 className="text-xl">{headline}</h1>
+            )}
+            {subheadline && (
+              <p className="mt-3 text-muted-foreground font-semibold text-lg max-w-xl mx-auto text-center">
+                {subheadline}
+              </p>
+            )}
+
+            <div className="mt-4 flex justify-center items-center w-full gap-4">
+              <CtasRenderer ctas={hero.ctas} CtaSwitcher={CtaSwitcher} />
+            </div>
           </motion.div>
-        )}
-      </div>
-    </BackgroundWrapper>
+
+          {/* -------- Image Section -------- */}
+          {_heroConfig?.heroImageType !== 'none' && (
+            <motion.div
+              className="flex-1 flex justify-center"
+              initial={{ opacity: 0, x: 20 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              transition={{ delay: 0.2, duration: 0.3 }}
+            >
+              {renderHeroImage()}
+            </motion.div>
+          )}
+        </div>
+      </BackgroundWrapper>
+    </section>
   )
 }

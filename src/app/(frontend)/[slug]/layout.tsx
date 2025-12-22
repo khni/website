@@ -11,6 +11,8 @@ import StickyNavbarReanimate from '@/components/layout/resizeable-navbar'
 import Footer from '@/components/footer'
 import { ThemeSwitcher } from '@/providers/Theme/ThemeSelector'
 import { getPayloadMediaUrl } from '@/utilities/getMediaUrl'
+import { buildNav } from '@/utilities/buildNav'
+import { console } from 'inspector'
 // import { ModeToggle } from '@/components/settings/mode-toggle'
 // import { ThemeSwitcher } from '@/providers/Theme/ThemeSelector'
 
@@ -19,7 +21,15 @@ type NavItem = {
   link: string
 }
 
-export default async function Layout({ children }: { children: React.ReactNode }) {
+export default async function Layout({
+  children,
+  params,
+}: {
+  children: React.ReactNode
+  params: Promise<{ slug?: string }>
+}) {
+  const { slug } = await params
+
   /* ---------------------------------------------
    * Payload bootstrap
    * --------------------------------------------*/
@@ -52,29 +62,7 @@ export default async function Layout({ children }: { children: React.ReactNode }
   /* ---------------------------------------------
    * Build navigation items
    * --------------------------------------------*/
-  const navItems: NavItem[] = []
-
-  pages.docs?.forEach((page) => {
-    const { slug, title, showInNav, layout } = page
-
-    // Page-level nav item
-    if (showInNav && slug && title) {
-      navItems.push({
-        name: title,
-        link: `/${slug}`,
-      })
-    }
-
-    // Block-level anchor nav items
-    layout?.forEach((block: any) => {
-      if (block?.showInNav && block?.slug && block?.name) {
-        navItems.push({
-          name: block.name,
-          link: `/${slug}#${block.slug}`,
-        })
-      }
-    })
-  })
+  const navItems = buildNav(pages, slug)
 
   /* ---------------------------------------------
    * Global site contact (future use)
