@@ -115,11 +115,13 @@ export interface Config {
     header: Header;
     footer: Footer;
     'global-nav': GlobalNav;
+    'site-general': SiteGeneral;
   };
   globalsSelect: {
     header: HeaderSelect<false> | HeaderSelect<true>;
     footer: FooterSelect<false> | FooterSelect<true>;
     'global-nav': GlobalNavSelect<false> | GlobalNavSelect<true>;
+    'site-general': SiteGeneralSelect<false> | SiteGeneralSelect<true>;
   };
   locale: null;
   user: User & {
@@ -213,6 +215,10 @@ export interface Page {
              */
             generateSlug?: boolean | null;
             slug: string;
+            /**
+             * Allow this page to appear in the global navigation
+             */
+            showInNav?: boolean | null;
             headline?: string | null;
             subheadline?: string | null;
             alignment?: ('left' | 'center') | null;
@@ -1162,6 +1168,7 @@ export interface PagesSelect<T extends boolean = true> {
               name?: T;
               generateSlug?: T;
               slug?: T;
+              showInNav?: T;
               headline?: T;
               subheadline?: T;
               alignment?: T;
@@ -1828,6 +1835,54 @@ export interface GlobalNav {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "site-general".
+ */
+export interface SiteGeneral {
+  id: number;
+  primaryContact?: {
+    emails?:
+      | {
+          email: string;
+          id?: string | null;
+        }[]
+      | null;
+    phones?:
+      | {
+          phone: string;
+          id?: string | null;
+        }[]
+      | null;
+    addresses?:
+      | {
+          address: string;
+          id?: string | null;
+        }[]
+      | null;
+    socials?:
+      | {
+          name: string;
+          url: string;
+          type: 'facebook' | 'twitter' | 'linkedin' | 'instagram' | 'youtube';
+          id?: string | null;
+        }[]
+      | null;
+  };
+  branding?: {
+    logo?: (number | null) | Media;
+  };
+  footer: {
+    headline: string;
+    subheadline: string;
+    companyName: string;
+    creditType: 'developed' | 'designed-developed';
+    developerName: string;
+    developerUrl?: string | null;
+  };
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "header_select".
  */
 export interface HeaderSelect<T extends boolean = true> {
@@ -1885,6 +1940,60 @@ export interface GlobalNavSelect<T extends boolean = true> {
         page?: T;
         section?: T;
         id?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "site-general_select".
+ */
+export interface SiteGeneralSelect<T extends boolean = true> {
+  primaryContact?:
+    | T
+    | {
+        emails?:
+          | T
+          | {
+              email?: T;
+              id?: T;
+            };
+        phones?:
+          | T
+          | {
+              phone?: T;
+              id?: T;
+            };
+        addresses?:
+          | T
+          | {
+              address?: T;
+              id?: T;
+            };
+        socials?:
+          | T
+          | {
+              name?: T;
+              url?: T;
+              type?: T;
+              id?: T;
+            };
+      };
+  branding?:
+    | T
+    | {
+        logo?: T;
+      };
+  footer?:
+    | T
+    | {
+        headline?: T;
+        subheadline?: T;
+        companyName?: T;
+        creditType?: T;
+        developerName?: T;
+        developerUrl?: T;
       };
   updatedAt?: T;
   createdAt?: T;

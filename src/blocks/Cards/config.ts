@@ -1,5 +1,6 @@
 import { slugField, type Block } from 'payload'
 import { CARD_COLORS, SPARKLE_COLORS, CARD_EMOJIS, CARD_VARIANTS, CARD_ALIGNMENTS } from './options'
+import { developer } from '@/access/developer'
 
 export const ColourfulCards: Block = {
   slug: 'colourfulCards',
@@ -14,6 +15,16 @@ export const ColourfulCards: Block = {
       type: 'text',
     },
     slugField(),
+    {
+      name: 'showInNav',
+      type: 'checkbox',
+      defaultValue: true,
+      admin: {
+        position: 'sidebar',
+        hidden: !developer,
+        description: 'Allow this page to appear in the global navigation',
+      },
+    },
     {
       name: 'headline',
       type: 'text',

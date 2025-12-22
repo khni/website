@@ -16,6 +16,7 @@ import { defaultLexical } from '@/fields/defaultLexical'
 import { getServerSideURL } from './utilities/getURL'
 import { Hero } from '@/collections/Heros/config'
 import { Nav } from '@/global/Nav/config'
+import { SiteGeneral } from '@/global/general/config'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
@@ -66,7 +67,7 @@ export default buildConfig({
   }),
   collections: [Pages, Posts, Media, Categories, Users, Hero],
   cors: [getServerSideURL()].filter(Boolean),
-  globals: [Header, Footer, Nav],
+  globals: [Header, Footer, Nav, SiteGeneral],
   plugins,
   secret: process.env.PAYLOAD_SECRET,
   sharp,
