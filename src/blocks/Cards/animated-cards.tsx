@@ -1,7 +1,9 @@
 'use client'
 
+import { CtasRenderer } from '@/components/ctas'
 import { CardHeader, CardTitle, CardContent, Card } from '@/components/ui/card'
-import { Page } from '@/payload-types'
+import { CtaSwitcher } from '@/features/ctaSwitcher'
+import { Cta, Page } from '@/payload-types'
 import { cn } from '@/utilities/ui'
 import { motion, useMotionValue, useTransform } from 'motion/react'
 
@@ -21,6 +23,7 @@ interface AnimatedCardsSectionProps {
   cards: AnimatedCardData[]
   buttonText?: string
   buttonHref?: string
+  ctas: Cta
 }
 
 export default function AnimatedCardsSection({
@@ -28,6 +31,7 @@ export default function AnimatedCardsSection({
   cards: data,
   buttonText,
   buttonHref,
+  ctas,
 }: AnimatedCardsSectionProps) {
   return (
     <div className="py-16 px-6 md:px-12 relative overflow-hidden">
@@ -45,10 +49,13 @@ export default function AnimatedCardsSection({
           {title}
         </motion.h2>
       )}
+      <div className="mt-4 flex justify-center items-center w-full gap-4">
+        <CtasRenderer ctas={ctas} CtaSwitcher={CtaSwitcher} />
+      </div>
 
       {/* Cards grid */}
       <motion.div
-        className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8"
+        className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 mt-5"
         initial="hidden"
         whileInView="show"
         viewport={{ once: true }}

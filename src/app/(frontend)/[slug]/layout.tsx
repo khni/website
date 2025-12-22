@@ -62,7 +62,7 @@ export default async function Layout({
   /* ---------------------------------------------
    * Build navigation items
    * --------------------------------------------*/
-  const navItems = buildNav(pages, slug)
+  const navItems = buildNav(pages as any, slug || '')
 
   /* ---------------------------------------------
    * Global site contact (future use)

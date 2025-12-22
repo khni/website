@@ -7,6 +7,19 @@
  */
 
 /**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "Cta".
+ */
+export type Cta =
+  | {
+      label: string;
+      action: 'link' | 'dialog';
+      href?: string | null;
+      dialogId?: ('book-tour' | 'contact-form') | null;
+      id?: string | null;
+    }[]
+  | null;
+/**
  * Supported timezones in IANA format.
  *
  * This interface was referenced by `Config`'s JSON-Schema
@@ -187,15 +200,7 @@ export interface Page {
     } | null;
     heroImage?: (number | null) | Media;
     backgroundImage?: (number | null) | Media;
-    ctas?:
-      | {
-          label: string;
-          action: 'link' | 'dialog';
-          href?: string | null;
-          dialogId?: ('book-tour' | 'contact-form') | null;
-          id?: string | null;
-        }[]
-      | null;
+    ctas?: Cta;
     /**
      * Developer-only hero behavior
      */
@@ -222,6 +227,7 @@ export interface Page {
             headline?: string | null;
             subheadline?: string | null;
             alignment?: ('left' | 'center') | null;
+            ctas?: Cta;
             cards: {
               title: string;
               description?: string | null;
@@ -248,6 +254,7 @@ export interface Page {
             blockName?: string | null;
             blockType: 'colourfulCards';
           }
+        | CardsWithFeaturesBlock
       )[]
     | null;
   meta?: {
@@ -399,7 +406,7 @@ export interface Hero {
     color?: ('foreground' | 'muted' | 'primary' | 'accent') | null;
     align?: ('left' | 'center' | 'right') | null;
     maxWidth?: ('sm' | 'md' | 'lg' | 'xl' | 'full') | null;
-    customComponent?: ('colourfulText' | 'none') | null;
+    customComponent?: ('colourfulText' | 'gradientReveal' | 'none') | null;
   };
   subheadline?: {
     fontSize?: ('sm' | 'md' | 'lg') | null;
@@ -854,6 +861,38 @@ export interface Form {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "CardsWithFeaturesBlock".
+ */
+export interface CardsWithFeaturesBlock {
+  name?: string | null;
+  /**
+   * When enabled, the slug will auto-generate from the title field on save and autosave.
+   */
+  generateSlug?: boolean | null;
+  slug: string;
+  /**
+   * Allow this page to appear in the global navigation
+   */
+  showInNav?: boolean | null;
+  headline: string;
+  subheadline?: string | null;
+  description?: string | null;
+  ctas?: Cta;
+  cards: {
+    title: string;
+    image: number | Media;
+    features: {
+      text: string;
+      id?: string | null;
+    }[];
+    id?: string | null;
+  }[];
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'cardsWithFeatures';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "redirects".
  */
 export interface Redirect {
@@ -1143,15 +1182,7 @@ export interface PagesSelect<T extends boolean = true> {
         content?: T;
         heroImage?: T;
         backgroundImage?: T;
-        ctas?:
-          | T
-          | {
-              label?: T;
-              action?: T;
-              href?: T;
-              dialogId?: T;
-              id?: T;
-            };
+        ctas?: T | CtaSelect<T>;
         config?: T;
       };
   layout?:
@@ -1172,6 +1203,7 @@ export interface PagesSelect<T extends boolean = true> {
               headline?: T;
               subheadline?: T;
               alignment?: T;
+              ctas?: T | CtaSelect<T>;
               cards?:
                 | T
                 | {
@@ -1187,6 +1219,7 @@ export interface PagesSelect<T extends boolean = true> {
               id?: T;
               blockName?: T;
             };
+        cardsWithFeatures?: T | CardsWithFeaturesBlockSelect<T>;
       };
   meta?:
     | T
@@ -1201,6 +1234,17 @@ export interface PagesSelect<T extends boolean = true> {
   updatedAt?: T;
   createdAt?: T;
   _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "Cta_select".
+ */
+export interface CtaSelect<T extends boolean = true> {
+  label?: T;
+  action?: T;
+  href?: T;
+  dialogId?: T;
+  id?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -1283,6 +1327,35 @@ export interface FormBlockSelect<T extends boolean = true> {
   form?: T;
   enableIntro?: T;
   introContent?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "CardsWithFeaturesBlock_select".
+ */
+export interface CardsWithFeaturesBlockSelect<T extends boolean = true> {
+  name?: T;
+  generateSlug?: T;
+  slug?: T;
+  showInNav?: T;
+  headline?: T;
+  subheadline?: T;
+  description?: T;
+  ctas?: T | CtaSelect<T>;
+  cards?:
+    | T
+    | {
+        title?: T;
+        image?: T;
+        features?:
+          | T
+          | {
+              text?: T;
+              id?: T;
+            };
+        id?: T;
+      };
   id?: T;
   blockName?: T;
 }

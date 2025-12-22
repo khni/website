@@ -8,6 +8,7 @@ export const cta: Field = {
   label: 'CTAs',
   minRows: 0,
   maxRows: 5, // optional safeguard
+  interfaceName: 'Cta',
   fields: [
     {
       name: 'label',

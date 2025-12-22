@@ -8,6 +8,7 @@ import { ContentBlock } from '@/blocks/Content/Component'
 import { FormBlock } from '@/blocks/Form/Component'
 import { MediaBlock } from '@/blocks/MediaBlock/Component'
 import AnimatedCardsSection from '@/blocks/Cards/animated-cards'
+import { CardsWithFeaturesMapper } from '@/blocks/CardsWithFeatures'
 
 const blockComponents = {
   archive: ArchiveBlock,
@@ -16,6 +17,7 @@ const blockComponents = {
   formBlock: FormBlock,
   mediaBlock: MediaBlock,
   colourfulCards: AnimatedCardsSection,
+  cardsWithFeatures: CardsWithFeaturesMapper,
 }
 
 export const RenderBlocks: React.FC<{

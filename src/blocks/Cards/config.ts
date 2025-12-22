@@ -1,6 +1,7 @@
 import { slugField, type Block } from 'payload'
 import { CARD_COLORS, SPARKLE_COLORS, CARD_EMOJIS, CARD_VARIANTS, CARD_ALIGNMENTS } from './options'
 import { developer } from '@/access/developer'
+import { cta } from '@/fields/cta'
 
 export const ColourfulCards: Block = {
   slug: 'colourfulCards',
@@ -40,6 +41,7 @@ export const ColourfulCards: Block = {
       defaultValue: 'center',
       options: CARD_ALIGNMENTS,
     },
+    cta,
     {
       name: 'cards',
       type: 'array',

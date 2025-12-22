@@ -93,6 +93,7 @@ export const Hero: CollectionConfig = {
           defaultValue: 'none',
           options: [
             { label: 'ColourfulText', value: 'colourfulText' },
+            { label: 'Gradient Reveal', value: 'gradientReveal' },
             { label: 'None', value: 'none' },
           ],
         },

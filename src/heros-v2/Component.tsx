@@ -1,6 +1,7 @@
 'use client'
 
 import { CtasRenderer } from '@/components/ctas'
+import { GradientRevealHeading } from '@/components/headlines/animated-gradient-heading'
 import { BackgroundBeamsWithCollision } from '@/components/ui/background-beams-with-collision'
 import { buttonVariants } from '@/components/ui/button'
 import { CometCard } from '@/components/ui/comet-card'
@@ -15,6 +16,7 @@ import { getPayloadMediaUrl } from '@/utilities/getMediaUrl'
 // import { BookTourDialog } from '@/sections/Home/BookTour'
 
 import { cn } from '@/utilities/ui'
+import { RichText } from '@payloadcms/richtext-lexical/react'
 import { motion } from 'motion/react'
 import Link from 'next/link'
 
@@ -24,7 +26,7 @@ type HeroProps = {
 }
 
 export default function Hero({ hero, heroConfig }: HeroProps) {
-  const { heroImage, headline, subheadline, config, backgroundImage } = hero
+  const { heroImage, headline, subheadline, config, backgroundImage, content } = hero
   const _heroConfig = getHeroConfig(config)
   const heroImageUrl = getPayloadMediaUrl(heroImage)
   const backgroundImageUrl = getPayloadMediaUrl(backgroundImage)
@@ -95,11 +97,20 @@ export default function Hero({ hero, heroConfig }: HeroProps) {
             whileInView={{ opacity: 1, x: 0 }}
             transition={{ delay: 0.2, duration: 0.3 }}
           >
-            {_heroConfig?.headline?.customComponent === 'colourfulText' ? (
-              <ColourHeroText headline={headline} />
-            ) : (
-              <h1 className="text-xl">{headline}</h1>
-            )}
+            {(() => {
+              const component = _heroConfig?.headline?.customComponent
+
+              if (component === 'colourfulText') {
+                return <ColourHeroText headline={headline} />
+              }
+
+              if (component === 'gradientReveal') {
+                return <GradientRevealHeading title={headline} />
+              }
+
+              return <h1 className="text-xl">{headline}</h1>
+            })()}
+
             {subheadline && (
               <p className="mt-3 text-muted-foreground font-semibold text-lg max-w-xl mx-auto text-center">
                 {subheadline}
@@ -123,6 +134,13 @@ export default function Hero({ hero, heroConfig }: HeroProps) {
             </motion.div>
           )}
         </div>
+        {/* {content && (
+          <div className="p-10">
+            <p className="mt-3 text-muted-foreground font-semibold text-lg max-w-xl mx-auto text-center">
+              <RichText className="mb-6" data={content} />
+            </p>
+          </div>
+        )} */}
       </BackgroundWrapper>
     </section>
   )
